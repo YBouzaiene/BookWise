@@ -1,0 +1,12 @@
+target/
+*.class
+.idea/
+.vscode/
+*.iml
+# Eclipse / VS Code / OS
+.classpath
+.project
+.settings/
+*.log
+.DS_Store
+Thumbs.db
