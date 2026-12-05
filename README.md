@@ -303,3 +303,10 @@ Same DAO/test as above, but mapping via JPA annotations (`@Entity`, `@Id`,
 
 A running MySQL server and the schema from `sql/` are required at runtime;
 compilation does not need a database.
+
+---
+## Authorship
+All content in this repository (source code, SQL scripts, configuration and documentation) is my own work, created through my personal effort. No external references or third-party sources are listed here.
+## Copyright
+Copyright © 2026 Yassine Bouzaiene. All rights reserved.
+This repository does not currently include a license. Without a license, no permission is granted to use, copy, modify or distribute the code without the author's explicit consent.
