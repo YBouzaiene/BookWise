@@ -1,0 +1,29 @@
+# Atelier 9 - Docker Compose (variante "plusieurs conteneurs")
+#
+# Demontre la possibilite de demarrer PLUSIEURS conteneurs a partir de la
+# MEME image de micro-service, sur des ports hote differents (exigence de
+# l'enonce, section 6).
+#
+# Utilisation (depuis ce fichier) :
+#   docker compose -f docker-compose.multi.yml up -d
+#   docker compose -f docker-compose.multi.yml down
+#
+# Puis :
+#   http://localhost:8080/comptes   -> instance 1
+#   http://localhost:8081/comptes   -> instance 2
+services:
+  my-compte-service1:
+    build: ./atelier8-microservices/compte-service
+    container_name: my-compte-service1
+    ports:
+      - '8080:8080'
+    expose:
+      - '8080'
+
+  my-compte-service2:
+    build: ./atelier8-microservices/compte-service
+    container_name: my-compte-service2
+    ports:
+      - '8081:8080'
+    expose:
+      - '8080'

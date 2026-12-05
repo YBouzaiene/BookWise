@@ -1,0 +1,12 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.bookwise</groupId><artifactId>bookwise</artifactId><version>1.0.0</version>
+  </parent>
+  <!-- Atelier 8 : conteneur du module Spring Boot compte-service. -->
+  <artifactId>atelier8-microservices</artifactId>
+  <packaging>pom</packaging>
+  <modules>
+    <module>compte-service</module>
+  </modules>
+</project>

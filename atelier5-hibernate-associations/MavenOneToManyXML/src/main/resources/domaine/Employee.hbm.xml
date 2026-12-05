@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Atelier 5 : mappage XML de l'entite Employee.
+     Cote "un" de la relation Employee -> Account. -->
+<hibernate-mapping>
+    <class name="domaine.Employee" table="EMPLOYEE">
+        <id name="employeeId" type="int">
+            <column name="ID"/>
+            <generator class="increment"/>
+        </id>
+
+        <property name="first_name" type="java.lang.String">
+            <column name="FIRST_NAME"/>
+        </property>
+        <property name="last_name" type="java.lang.String">
+            <column name="LAST_NAME"/>
+        </property>
+        <property name="email" type="java.lang.String">
+            <column name="EMAIL"/>
+        </property>
+
+        <!-- Ensemble des comptes de l'employe.
+             <key> designe la colonne de cle etrangere cote table ACCOUNT. -->
+        <set name="accounts" table="ACCOUNT" inverse="false" lazy="true" access="field">
+            <key>
+                <column name="idemployee"/>
+            </key>
+            <one-to-many class="domaine.Account"/>
+        </set>
+    </class>
+</hibernate-mapping>

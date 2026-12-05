@@ -1,0 +1,12 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.bookwise</groupId><artifactId>bookwise</artifactId><version>1.0.0</version>
+  </parent>
+  <!-- Atelier 7 : Les Java Beans.
+       Projet Java autonome (aucune dependance Hibernate / Spring).
+       Les differents types de proprietes sont demontres dans des packages
+       distincts, avec une classe de test executable chacun. -->
+  <artifactId>atelier7-java-beans</artifactId>
+  <name>Atelier 7 - JavaBeans (proprietes simples, indexees, liees, contraintes)</name>
+</project>

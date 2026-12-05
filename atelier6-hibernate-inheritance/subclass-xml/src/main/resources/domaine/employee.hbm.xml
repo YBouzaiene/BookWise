@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Atelier 6 - 2eme strategie : table par sous-classe (joined).
+     Trois tables : employee, regular_employee, contract_employee.
+     Les cles primaires idregular / idcontract referencent employee.id.
+     Remarque de l'enonce : idregular et idcontract NE SONT PAS des attributs
+     des classes Regular_Employee / Contract_Employee. -->
+<hibernate-mapping>
+    <class name="domaine.Employee" table="employee" discriminator-value="emp">
+        <id name="id">
+            <generator class="increment"></generator>
+        </id>
+
+        <property name="name"></property>
+
+        <joined-subclass name="domaine.Regular_Employee" table="regular_employee">
+            <key column="idregular"></key>
+            <property name="salary"></property>
+            <property name="bonus"></property>
+        </joined-subclass>
+
+        <joined-subclass name="domaine.Contract_Employee" table="contract_employee">
+            <key column="idcontract"></key>
+            <property name="pay_per_hour"></property>
+            <property name="contract_duration"></property>
+        </joined-subclass>
+    </class>
+</hibernate-mapping>

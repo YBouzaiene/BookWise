@@ -1,0 +1,23 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.bookwise</groupId><artifactId>bookwise</artifactId><version>1.0.0</version>
+  </parent>
+  <!-- Atelier 6 : L'heritage sous Hibernate.
+       Une sous-arborescence par strategie, et pour chacune :
+         - un projet en mappage XML
+         - un projet en mappage annotations
+       Conformement a l'enonce, chaque projet est un projet Maven distinct. -->
+  <artifactId>atelier6-hibernate-inheritance</artifactId>
+  <packaging>pom</packaging>
+  <modules>
+    <!-- 1ere strategie : table par hierarchie (single table) -->
+    <module>hierarchy-xml</module>
+    <module>hierarchy-annotations</module>
+    <!-- 2eme strategie : table par sous-classe (joined) -->
+    <module>subclass-xml</module>
+    <module>subclass-annotations</module>
+    <!-- 3eme strategie : table par classe concrete (table per class) -->
+    <module>concreteclass-annotations</module>
+  </modules>
+</project>

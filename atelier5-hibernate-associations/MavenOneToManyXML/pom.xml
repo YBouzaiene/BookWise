@@ -1,0 +1,23 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.bookwise</groupId>
+    <artifactId>atelier5-hibernate-associations</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <!-- Atelier 5 - partie XML : groupId/artifactId repris de l'enonce. -->
+  <groupId>MavenOneToManyXML</groupId>
+  <artifactId>MavenOneToManyXML</artifactId>
+  <name>Atelier 5 - OneToMany/ManyToOne (mappage XML)</name>
+  <dependencies>
+    <dependency>
+      <groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><version>1.18.30</version><scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.hibernate</groupId><artifactId>hibernate-core</artifactId><version>5.4.33.Final</version>
+    </dependency>
+    <dependency>
+      <groupId>com.mysql</groupId><artifactId>mysql-connector-j</artifactId><version>8.2.0</version>
+    </dependency>
+  </dependencies>
+</project>

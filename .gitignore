@@ -3,6 +3,23 @@ target/
 .idea/
 .vscode/
 *.iml
+
+# All PDF documents
+*.pdf
+
+# PDF extracted text files
+*.pdf.txt
+*.docx.txt
+
+# PDF extraction directory
+/_pdf_extract/
+
+# PDF reference documents
+/docs/
+
+# PDF extraction scripts
+/extract_pdfs.py
+
 # Eclipse / VS Code / OS
 .classpath
 .project

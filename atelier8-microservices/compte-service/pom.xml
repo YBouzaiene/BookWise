@@ -1,0 +1,106 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.bookwise</groupId><artifactId>bookwise</artifactId><version>1.0.0</version>
+    <!-- Le parent est deux niveaux au-dessus : on l'indique explicitement. -->
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+  <!-- Atelier 8 : Micro-service "compte-service" (Spring Boot 3.2.4, Java 17).
+       Ce module est INDEPENDANT des modules Hibernate 5 : il utilise Spring
+       Boot, Spring Data JPA, H2, Lombok, Spring Web et Swagger/OpenAPI.
+       Le parent spring-boot-starter-parent fournit la gestion des versions. -->
+  <artifactId>compte-service</artifactId>
+  <name>Atelier 8 - Micro-service compte-service</name>
+
+  <properties>
+    <java.version>17</java.version>
+    <spring-boot.version>3.2.4</spring-boot.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <!-- Couche web REST -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!-- Spring Data JPA (Hibernate 6 fourni par Spring Boot 3.2.4) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+
+    <!-- Base de donnees volatile H2 -->
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
+    <!-- Documentation interactive de l'API (Swagger UI) -->
+    <dependency>
+      <groupId>org.springdoc</groupId>
+      <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+      <version>2.3.0</version>
+    </dependency>
+
+    <!-- Lombok -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Tests -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>compte-service</finalName>
+    <plugins>
+      <!-- Necessaire pour que Spring puisse resoudre le nom des parametres
+           (@PathVariable sans nom explicite). Le parent racine ne l'active pas. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <compilerArgs>
+            <arg>-parameters</arg>
+          </compilerArgs>
+        </configuration>
+      </plugin>
+      <!-- Genere un jar executable (atelier 9 s'appuie dessus). -->
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <version>${spring-boot.version}</version>
+        <configuration>
+          <mainClass>org.sid.compteservice.CompteServiceApplication</mainClass>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>repackage</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

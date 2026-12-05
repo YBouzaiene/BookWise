@@ -1,0 +1,16 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.bookwise</groupId><artifactId>bookwise</artifactId><version>1.0.0</version>
+  </parent>
+  <!-- Atelier 5 : Les associations sous Hibernate.
+       Conteneur des deux projets independants demandes par l'enonce :
+         - MavenOneToManyXML         : mappage par fichiers de mapping XML
+         - MavenOneToManyAnnotations : mappage par annotations JPA -->
+  <artifactId>atelier5-hibernate-associations</artifactId>
+  <packaging>pom</packaging>
+  <modules>
+    <module>MavenOneToManyXML</module>
+    <module>MavenOneToManyAnnotations</module>
+  </modules>
+</project>

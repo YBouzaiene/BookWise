@@ -1,0 +1,8 @@
+# Atelier 9 : ignorer tout ce qui n'est pas utile au contexte de build.
+target/*
+!target/compte-service.jar
+.git
+.idea
+*.iml
+Dockerfile
+docker-compose*.yml

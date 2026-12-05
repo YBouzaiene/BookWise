@@ -1,0 +1,17 @@
+# Atelier 9 - Docker Compose
+#
+# Version "un seul conteneur", conforme a l'enonce : construit l'image depuis
+# le projet compte-service et expose le port 8080.
+#
+# Utilisation (depuis ce dossier) :
+#   docker compose up          # demarre au premier plan
+#   docker compose up -d       # demarre en arriere-plan
+#   docker compose down        # arrete et supprime les conteneurs
+services:
+  my-compte-service:
+    build: ./atelier8-microservices/compte-service
+    container_name: my-compte-service
+    ports:
+      - '8080:8080'
+    expose:
+      - '8080'

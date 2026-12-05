@@ -9,6 +9,10 @@
     <module>atelier3-jdbc</module>
     <module>atelier4-hibernate-xml</module>
     <module>atelier4-hibernate-annotations</module>
+    <module>atelier5-hibernate-associations</module>
+    <module>atelier6-hibernate-inheritance</module>
+    <module>atelier7-java-beans</module>
+    <module>atelier8-microservices</module>
   </modules>
   <properties>
     <maven.compiler.release>17</maven.compiler.release>

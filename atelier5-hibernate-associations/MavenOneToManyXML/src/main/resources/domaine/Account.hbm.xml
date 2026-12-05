@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Atelier 5 : mappage XML de l'entite Account.
+     Cote "plusieurs" de la relation Employee -> Account. -->
+<hibernate-mapping>
+    <class name="domaine.Account" table="ACCOUNT">
+        <id name="accountId" type="int">
+            <column name="IDACCOUNT"/>
+            <generator class="increment"/>
+        </id>
+
+        <property name="acc_number" type="java.lang.String">
+            <column name="ACC_NUMBER"/>
+        </property>
+
+        <!-- Cle etrangere idemployee -> EMPLOYEE.ID.
+             fetch="join" charge l'employe dans le meme SELECT. -->
+        <many-to-one name="employee" class="domaine.Employee" access="field" fetch="join">
+            <column name="idemployee"/>
+        </many-to-one>
+    </class>
+</hibernate-mapping>
