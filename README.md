@@ -10,7 +10,7 @@ Docker.
   `atelier4-hibernate-annotations`, `atelier5-hibernate-associations`,
   `atelier6-hibernate-inheritance`, `atelier7-java-beans`,
   `atelier8-microservices`
-
+> 📄 **Project Presentation & Summary:** [project_java.pdf](project_java.pdf)
 > French original: [README.md](README.md)
 
 ## Workshop overview
